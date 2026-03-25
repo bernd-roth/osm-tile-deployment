@@ -1,0 +1,20 @@
+services:
+  map:
+    image: bernd-roth/openstreetmap-tile-server:latest
+    container_name: osm-tile-server
+    ports:
+      - "5555:80"
+    volumes:
+      - osm-data:/data/database/
+      - osm-tiles:/data/tiles/
+    shm_size: '1gb'
+    environment:
+      - THREADS=8
+      - UPDATES=enabled
+    command: run
+    restart: unless-stopped
+
+volumes:
+  osm-data:
+    external: true
+  osm-tiles:
